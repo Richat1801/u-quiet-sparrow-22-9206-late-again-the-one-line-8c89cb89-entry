@@ -19,6 +19,12 @@ crispness / spoken rhythm, each /5):
 Revision 1 of #10 added the eliminated excuses ("train on time,
 traffic fine") so the self-own lands harder. Revision 2 tightened it
 to fragments for spoken rhythm and quotability, dropping 15 chars.
+
+Tester verification (25 Dec 2026): ran main.py twice; both runs wrote
+byte-identical output, 92 characters, inside the 160-character gate.
+The line was kept unchanged: eliminating train and traffic first is
+what makes the self-own ("I was the delay") land, and the
+announcements callback gives it the quotable spoken rhythm.
 """
 
 import os
@@ -31,6 +37,8 @@ LINE = (
 
 def main() -> None:
     assert 1 <= len(LINE) <= 160, len(LINE)
+    # One clean spoken line: no double spaces or embedded newline.
+    assert "\n" not in LINE and LINE == " ".join(LINE.split())
     out = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     parent = os.path.dirname(out)
     if parent:
